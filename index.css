@@ -1,0 +1,933 @@
+/* Обнуление базовых стилей пользовательского агента */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* Стилизация корневого контейнера приложения */
+body {
+    background-color: #000000;
+    color: #8f94a8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+/* Стилизация левой панели навигации */
+.sidebar {
+    width: 72px;
+    background-color: #050508;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    gap: 8px;
+    z-index: 10;
+}
+
+/* Компоненты интерактивных иконок панели навигации */
+.sidebar-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #8f94a8;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar-icon.active, .sidebar-icon:hover {
+    border-radius: 16px;
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.sidebar-separator {
+    width: 32px;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 4px 0;
+    border-radius: 1px;
+}
+
+/* Стилизация центрального рабочего пространства скролла */
+.app-container {
+    flex: 1;
+    height: 100vh; /* Фиксируем высоту по размеру экрана */
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    overflow-y: auto; /* Включаем вертикальную прокрутку */
+    overflow-x: hidden; /* Запрещаем горизонтальный сдвиг */
+    position: relative;
+}
+
+
+
+/* Позиционирование элементов верхней панели */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Текстовые компоненты бренда */
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #8f94a8;
+    text-transform: uppercase;
+}
+
+.logo span {
+    color: #ffffff;
+    font-weight: 900;
+}
+
+/* Элемент индикации статуса системы */
+.status {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+}
+
+/* Компонент профиля пользователя в шапке */
+.user-profile {
+    cursor: pointer;
+}
+
+.avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    transition: opacity 0.2s ease;
+}
+
+.avatar-placeholder:hover {
+    opacity: 0.85;
+}
+
+/* Позиционирование и стилизация основного текстового блока */
+.hero-content {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    color: #8f94a8;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+}
+
+/* Конфигурация сетки функциональных карточек */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+    text-align: left;
+}
+
+/* Стилизация отдельных карточек */
+.feature-card {
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+.card-icon {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #8f94a8;
+    line-height: 1.5;
+}
+
+/* Позиционирование элементов управления */
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.hero-buttons button {
+    padding: 16px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:hover {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.03);
+    transform: translateY(-1px);
+}
+
+/* Стилизация правой информационной панели */
+.info-panel {
+    width: 240px;
+    background-color: #030305;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    z-index: 10;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Состояние скрытой правой панели */
+.info-panel.hidden {
+    transform: translateX(100%);
+    margin-right: -240px;
+}
+
+/* Кнопка переключения видимости панели */
+/* Изменение координат и приоритета наложения элемента управления */
+.toggle-panel-btn {
+    position: absolute;
+    right: -0px; /* Вынос кнопки ровно на осевую линию стыка панелей */
+    top: 50%; /* Смещение элемента вертикально на центр экрана */
+    transform: translateY(-50%); /* Идеальное центрирование по оси Y */
+    width: 32px;
+    height: 32px;
+    background-color: #030305;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #8f94a8;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    z-index: 99;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.toggle-panel-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.panel-header {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+/* Компоненты списков активности и контактов */
+.match-item, .friend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+}
+
+.match-status {
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.match-status.win {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.match-status.lose {
+    background-color: transparent;
+    color: #8f94a8;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.match-game, .friend-name {
+    font-size: 13px;
+    color: #dbdee1;
+    font-weight: 600;
+}
+
+/* Индикаторы сетевого статуса контактов */
+.friend-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.friend-status.online {
+    background-color: #ffffff;
+    box-shadow: 0 0 8px #ffffff;
+}
+
+.friend-status.offline {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Позиционирование контейнера профиля для относительного выравнивания */
+.user-profile {
+    position: relative;
+}
+
+/* Компонент выпадающего контекстного меню профиля */
+/* Базовое состояние меню с поддержкой плавных переходов */
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: 44px;
+    width: 220px;
+    background-color: #030305;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+    
+    display: flex; /* Переключаем на flex, так как анимация не работает с display: none */
+    flex-direction: column;
+    gap: 4px;
+    z-index: 100;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.8);
+
+    /* Настройки скрытого состояния для анимации */
+    opacity: 0;
+    pointer-events: none; /* Блокировка кликов, пока меню скрыто */
+    transform: translateY(-10px); /* Смещение вверх на 10 пикселей */
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Активное состояние: плавное проявление и спуск в исходную точку */
+.profile-dropdown.active {
+    opacity: 1;
+    pointer-events: auto; /* Возвращаем интерактивность */
+    transform: translateY(0); /* Возврат на позицию */
+}
+
+
+/* Элементы заголовка контекстного меню */
+.dropdown-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 4px;
+}
+
+.user-nickname {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.user-tier {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.user-tier.premium {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    width: fit-content;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.dropdown-separator {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.05);
+    margin: 8px 0;
+}
+
+/* Интерактивные ссылки внутри меню */
+.dropdown-item {
+    font-size: 13px;
+    color: #8f94a8;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+}
+
+.dropdown-item.link-tg {
+    color: #ffffff;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 4px;
+    text-align: center;
+}
+
+.dropdown-item.link-tg:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+
+/* Раздел ленты игроков */
+/* Раздел ленты игроков */
+.players-section {
+    margin-top: 64px;
+    text-align: left;
+    width: 100%;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+/* Сетка для карточек игроков */
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* БАЗОВАЯ КАРТОЧКА ИГРОКА (ОГУЗОК) - Теперь стильный минимализм */
+.player-card {
+    background: linear-gradient(135deg, rgba(22, 24, 35, 0.3) 0%, rgba(10, 11, 16, 0.5) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Эффект при наведении на обычную карточку */
+.player-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.15);
+    background: linear-gradient(135deg, rgba(22, 24, 35, 0.5) 0%, rgba(10, 11, 16, 0.7) 100%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* КАРТОЧКА ПРЕМИУМ-ИГРОКА - Мощный премиальный апгрейд */
+.player-card.premium {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(22, 24, 35, 0.4) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.02), inset 0 0 20px rgba(255, 255, 255, 0.02);
+}
+
+/* Эффект при наведении на Премиум: дорогое белое свечение */
+.player-card.premium:hover {
+    transform: translateY(-4px);
+    border-color: #ffffff;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.06), 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Задний футуристичный блик для Премиума */
+.player-card.premium::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Структура шапки карточки */
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+}
+
+/* СИСТЕМА ПОГОНОВ (БАДЖЕЙ) */
+.badge {
+    font-size: 9px;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Погоны Премиума - Кристально белый монолит */
+.badge-premium {
+    background-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Погоны Огузка - Бесплатные, но стильные матовые погоны */
+.badge-regular {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #8f94a8;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Теги игровых дисциплин */
+.game-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+}
+
+.game-tag.dota { color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.1); }
+.game-tag.cs { color: #8f94a8; border: 1px solid rgba(255, 255, 255, 0.05); }
+
+/* Статистический блок анкеты */
+.player-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.stat-item {
+    font-size: 13px;
+    color: #8f94a8;
+}
+
+.stat-item span {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Блок тегов специализации */
+.player-roles {
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.role-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #dbdee1;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* Кнопка приглашения в пати */
+.btn-invite {
+    width: 100%;
+    padding: 14px;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: auto;
+    z-index: 2;
+}
+
+/* Интерактив для кнопки */
+.btn-invite:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+}
+
+
+/* Кастомизация полосы прокрутки для центрального контейнера */
+.app-container::-webkit-scrollbar {
+    width: 6px; /* Задаем ультра-тонкую ширину скроллбара */
+}
+
+/* Стилизация дорожки, по которой бегает ползунок */
+.app-container::-webkit-scrollbar-track {
+    background: #000000; /* Полностью черный фон в цвет сайта */
+}
+
+/* Стилизация самого ползунка */
+.app-container::-webkit-scrollbar-thumb {
+    background: #161823; /* Темно-серый аккуратный ползунок */
+    border-radius: 3px; /* Закругляем края */
+}
+
+/* Стилизация ползунка при наведении курсора */
+.app-container::-webkit-scrollbar-thumb:hover {
+    background: #313338; /* Слегка подсвечиваем при наведении */
+}
+
+
+/* Оверлей модального окна с эффектом размытия заднего плана */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px); /* Размытие интерфейса под окном */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Активное состояние видимости модального окна */
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Корпус модального окна */
+.modal-window {
+    background-color: #030305;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    padding: 32px;
+    position: relative;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8);
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-overlay.active .modal-window {
+    transform: scale(1);
+}
+
+/* Кнопка закрытия окна */
+.modal-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    border: none;
+    color: #8f94a8;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover { color: #ffffff; }
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.modal-header p {
+    font-size: 13px;
+    color: #8f94a8;
+    margin-bottom: 24px;
+}
+
+/* Компоненты полей ввода */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.input-group label, .customization-section label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.input-group input:focus { border-color: rgba(255, 255, 255, 0.3); }
+
+/* Блок кастомизации и выбора погонов */
+.customization-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.badges-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.badge-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.badge-option:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.badge-option.active {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.badge-option p {
+    font-size: 12px;
+    color: #8f94a8;
+}
+
+/* Кнопка сохранения настроек */
+.btn-save {
+    width: 100%;
+    padding: 14px;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 24px;
+    transition: opacity 0.2s ease;
+}
+
+.btn-save:hover { opacity: 0.85; }
+
+
+/* Прокачка заголовка меню профиля */
+.dropdown-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 8px;
+    align-items: center; /* Центрируем аватар и ник */
+    text-align: center;
+}
+
+/* Крупный круглый аватар внутри выпадающего меню */
+.dropdown-avatar {
+    width: 48px;
+    height: 48px;
+    background-color: #ffffff;
+    color: #000000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 4px;
+}
+
+/* Стиль для геймерского статуса активности */
+.user-status-text {
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffffff; /* Белый строгий текст статуса */
+    letter-spacing: 0.5px;
+}
+
+
+/* Базовый кружок статуса в меню профиля */
+.user-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+    transition: all 0.3s ease;
+}
+
+/* Цветовая палитра состояний */
+.user-status-dot.online {
+    background-color: #8a2be2; /* Фиолетовый в сети */
+    box-shadow: 0 0 10px #8a2be2;
+}
+
+.user-status-dot.afk {
+    background-color: #990000; /* Кроваво-красный АФК */
+    box-shadow: 0 0 10px #990000;
+}
+
+.user-status-dot.ingame {
+    background-color: #0077ff; /* Синий в игре */
+    box-shadow: 0 0 10px #0077ff;
+}
+
+.user-status-dot.offline {
+    background-color: #000000; /* Глубокий черный поглощающий свет */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Контур против сливания с фоном */
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 1);
+}
+
+
+/* Состояние заблокированной карточки погона */
+.badge-option.locked {
+    position: relative;
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.02);
+}
+
+.badge-option.locked:hover {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Иконка замка поверх карточки */
+.badge-option.locked::after {
+    content: '🔒';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+}
